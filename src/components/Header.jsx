@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { navLinks } from "../data/site.js";
 import { scrollToSection } from "../utils/scroll.js";
+import { useTheme } from "../hooks/useTheme.js";
 
 export default function Header() {
   // Menu mobile: o botão abre e fecha a lista de links
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const themeLabel = theme === "light" ? "Ativar tema escuro" : "Ativar tema claro";
 
   // Rola até a seção e fecha o menu mobile depois do clique
   function handleNavigate(event) {
@@ -51,8 +54,20 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <div className="menu-btn" onClick={() => setMenuOpen((open) => !open)}>
-            <i className="fas fa-bars"></i>
+          <div className="nav-actions">
+            {/* Sol no tema escuro (leva ao claro) e lua no claro (leva ao escuro) */}
+            <button
+              type="button"
+              className="theme-btn"
+              onClick={toggleTheme}
+              aria-label={themeLabel}
+              title={themeLabel}
+            >
+              <i className={theme === "light" ? "fas fa-moon" : "fas fa-sun"}></i>
+            </button>
+            <div className="menu-btn" onClick={() => setMenuOpen((open) => !open)}>
+              <i className="fas fa-bars"></i>
+            </div>
           </div>
         </nav>
       </div>

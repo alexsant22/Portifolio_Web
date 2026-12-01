@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>AlexSant - Dev Back-end</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Aplica o tema antes do React carregar, para a página não piscar no tema errado.
+         Mesma regra do hook useTheme: escolha salva no botão ou, sem ela, o tema do sistema. -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("portfolioTheme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <meta
       name="description"
       content="APIs com Java/Spring e NestJS, front-end em React. Veja meus projetos."

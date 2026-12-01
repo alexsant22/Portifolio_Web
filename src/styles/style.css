@@ -1,15 +1,52 @@
-/* Cores principais do tema. Alguns fundos usam cor fixa na própria seção. */
+/* Cores do site. O tema escuro é o padrão e o claro sobrescreve as mesmas
+   variáveis quando o <html> tem data-theme="light" (script no index.html e
+   hook useTheme). Toda cor nova entra aqui e no bloco do tema claro. */
 :root {
+  color-scheme: dark;
   --primary: #8b5cf6;
   --primary-dark: #7c3aed;
-  --secondary: #e2e8f0;
-  --light: #f8fafc;
-  --gray: #94a3b8;
-  --dark: #0f172a;
-  --darker: #020617;
+  --secondary: #e2e8f0; /* títulos e texto principal */
+  --contrast: #ffffff; /* texto da seção Contato e do rodapé */
+  --gray: #94a3b8; /* texto secundário */
+  --bg: #020617; /* fundo da página e da seção Projetos */
+  --bg-alt: #0f172a; /* seção Sobre e rodapé */
+  --header-bg: #1e1b4b; /* header e menu do celular */
+  --hero-from: #1e1b4b; /* degradê do hero e do Contato */
+  --hero-to: #0f172a;
+  --surface: #1e293b; /* cards de projeto e habilidades */
+  --surface-hover: #1e1b4b;
+  --border: #334155;
+  --tech-bg: rgba(139, 92, 246, 0.2);
+  --status: #fbbf24; /* selo de andamento do card */
+  --status-bg: rgba(251, 191, 36, 0.15);
+  --shadow-color: rgba(0, 0, 0, 0.3);
   --success: #10b981;
   --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3),
     0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+/* Tema claro: o roxo desce um tom para o texto roxo seguir legível no branco */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --secondary: #1e1b4b;
+  --contrast: #1e1b4b;
+  --gray: #475569;
+  --bg: #f8fafc;
+  --bg-alt: #f1f5f9;
+  --header-bg: #ffffff;
+  --hero-from: #ede9fe;
+  --hero-to: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f5f3ff;
+  --border: #e2e8f0;
+  --tech-bg: rgba(124, 58, 237, 0.1);
+  --status: #b45309;
+  --status-bg: rgba(180, 83, 9, 0.1);
+  --shadow-color: rgba(15, 23, 42, 0.08);
+  --card-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.08),
+    0 2px 4px -1px rgba(15, 23, 42, 0.05);
 }
 
 * {
@@ -20,8 +57,8 @@
 }
 
 body {
-  background-color: var(--darker);
-  color: #e2e8f0;
+  background-color: var(--bg);
+  color: var(--secondary);
   line-height: 1.6;
 }
 
@@ -95,8 +132,8 @@ section {
 
 /* Header: fixo no topo, por isso o hero tem padding-top maior */
 header {
-  background-color: #1e1b4b;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  background-color: var(--header-bg);
+  box-shadow: 0 2px 10px var(--shadow-color);
   position: fixed;
   width: 100%;
   top: 0;
@@ -142,9 +179,11 @@ nav {
   top: -0.08em;
 }
 
+/* margin-left: auto leva os links para a direita, junto do botão de tema */
 .nav-links {
   display: flex;
   list-style: none;
+  margin-left: auto;
 }
 
 .nav-links li {
@@ -162,6 +201,40 @@ nav {
   color: var(--primary);
 }
 
+/* Botão de tema e botão do menu mobile, sempre à direita do header */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-left: 30px;
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: transparent;
+  color: var(--secondary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.3s, border-color 0.3s, transform 0.3s;
+}
+
+.theme-btn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  transform: rotate(15deg);
+}
+
+.theme-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .menu-btn {
   display: none;
   font-size: 1.5rem;
@@ -173,7 +246,7 @@ nav {
 .hero {
   padding-top: 140px;
   padding-bottom: 80px;
-  background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
+  background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%);
 }
 
 .hero-content {
@@ -257,7 +330,7 @@ nav {
 
 /* About Section */
 .about {
-  background-color: #0f172a;
+  background-color: var(--bg-alt);
 }
 
 .about-content {
@@ -297,16 +370,16 @@ nav {
   align-items: center;
   gap: 10px;
   padding: 15px;
-  background: #1e293b;
+  background: var(--surface);
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 2px 4px var(--shadow-color);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .skill-item:hover {
   transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-  background: #1e1b4b;
+  box-shadow: 0 5px 15px var(--shadow-color);
+  background: var(--surface-hover);
 }
 
 .skill-item i {
@@ -321,7 +394,7 @@ nav {
 
 /* Projects Section */
 .projects {
-  background-color: #020617;
+  background-color: var(--bg);
 }
 
 .projects-grid {
@@ -332,12 +405,12 @@ nav {
 }
 
 .project-card {
-  background: #1e293b;
+  background: var(--surface);
   border-radius: 12px;
   overflow: hidden;
   box-shadow: var(--card-shadow);
   transition: transform 0.3s ease;
-  border: 1px solid #334155;
+  border: 1px solid var(--border);
 }
 
 .project-card:hover {
@@ -370,10 +443,10 @@ nav {
   display: inline-block;
   margin-bottom: 10px;
   padding: 3px 10px;
-  border: 1px solid #fbbf24;
+  border: 1px solid var(--status);
   border-radius: 20px;
-  background: rgba(251, 191, 36, 0.15);
-  color: #fbbf24;
+  background: var(--status-bg);
+  color: var(--status);
   font-size: 0.8rem;
   font-weight: 600;
 }
@@ -397,7 +470,7 @@ nav {
 }
 
 .tech {
-  background: rgba(139, 92, 246, 0.2);
+  background: var(--tech-bg);
   color: var(--primary);
   padding: 5px 12px;
   border-radius: 20px;
@@ -426,16 +499,16 @@ nav {
 
 /* Contact Section */
 .contact {
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--hero-to) 0%, var(--hero-from) 100%);
+  color: var(--contrast);
 }
 
 .contact .section-title h2 {
-  color: white;
+  color: var(--contrast);
 }
 
 .contact .section-title::after {
-  background: white;
+  background: var(--contrast);
 }
 
 .contact-content {
@@ -480,11 +553,11 @@ nav {
 
 /* Footer */
 footer {
-  background: #0f172a;
-  color: white;
+  background: var(--bg-alt);
+  color: var(--contrast);
   padding: 40px 0 20px;
   text-align: center;
-  border-top: 1px solid #1e293b;
+  border-top: 1px solid var(--surface);
 }
 
 .footer-content {
@@ -521,7 +594,7 @@ footer {
 
 .copyright {
   padding-top: 20px;
-  border-top: 1px solid #334155;
+  border-top: 1px solid var(--border);
   width: 100%;
   opacity: 0.7;
 }
@@ -590,12 +663,12 @@ section.reveal.animate > .container {
     position: absolute;
     top: 70px;
     left: 0;
-    background: #1e1b4b;
+    background: var(--header-bg);
     width: 100%;
     flex-direction: column;
     align-items: center;
     padding: 20px 0;
-    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 10px var(--shadow-color);
     /* Fechado: recorte com altura zero. O .active abre até a altura total. */
     clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
     transition: all 0.4s ease;
