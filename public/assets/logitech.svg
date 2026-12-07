@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="Hierarquia de classes do LogiTech">
+  <rect width="800" height="400" fill="#0f172a"/>
+  <rect x="0" y="0" width="800" height="84" fill="#1e1b4b"/>
+  <g font-family="Consolas, Menlo, monospace" font-weight="700" xml:space="preserve">
+    <text x="70" y="58" font-size="38" fill="#e2e8f0">LogiTech</text>
+    <g font-size="28">
+      <text x="70" y="175" fill="#10b981">Modal</text>
+      <text x="200" y="175" fill="#e2e8f0">→ Rodoviario  Aereo  Aquaviario</text>
+      <text x="70" y="255" fill="#8b5cf6">Perfil</text>
+      <text x="200" y="255" fill="#e2e8f0">→ Economico  Rapido  Ecologico</text>
+      <text x="70" y="335" fill="#fbbf24">Status</text>
+      <text x="200" y="335" fill="#e2e8f0">→ Aguardando  EmTransito  Entregue</text>
+    </g>
+  </g>
+</svg>

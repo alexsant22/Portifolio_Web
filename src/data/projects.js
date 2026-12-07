@@ -79,4 +79,19 @@ export const projects = [
       },
     ],
   },
+  {
+    title: "LogiTech",
+    image: "/assets/logitech.svg",
+    imageAlt: "Hierarquia de classes do LogiTech",
+    description:
+      "Simulador logístico em Java, trabalho final de Introdução à Orientação a Objetos do IFSP, feito em trio e organizado num quadro Kanban. Calcula frete, tempo e emissão de CO₂ para três modais e três perfis de preço, com toda variação resolvida por polimorfismo (Template Method, Strategy, State e Observer) e testes em JUnit 5. Desenvolvido com o Claude como assistente, com relatório dos erros da IA e das sugestões rejeitadas.",
+    techs: ["Java", "JUnit", "Orientação a Objetos", "Kanban", "Claude"],
+    links: [
+      {
+        label: "Ver Código",
+        icon: "fab fa-github",
+        href: "https://github.com/TSI-026-Labs/Projeto_Final_INOO",
+      },
+    ],
+  },
 ];
