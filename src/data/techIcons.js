@@ -15,6 +15,7 @@ export const techIcons = {
   Python: "devicon-python-plain",
   HTML: "devicon-html5-plain",
   CSS: "devicon-css3-plain",
+  Bootstrap: "devicon-bootstrap-plain",
   JavaScript: "devicon-javascript-plain",
   TypeScript: "devicon-typescript-plain",
   "Node.js": "devicon-nodejs-plain",

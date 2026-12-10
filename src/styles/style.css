@@ -489,7 +489,15 @@ nav {
 
 .project-links {
   display: flex;
-  gap: 15px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Padding menor que o .btn geral para dois botões caberem lado a lado no card;
+   nowrap impede o texto de quebrar, e numa tela estreita o botão desce inteiro */
+.project-links .btn {
+  padding: 10px 18px;
+  white-space: nowrap;
 }
 
 /* Ícone antes do texto nos botões do card (GitHub, link externo) */
