@@ -94,4 +94,25 @@ export const projects = [
       },
     ],
   },
+  {
+    title: "Diários de Mystic Falls",
+    image: "/assets/diarios-mystic-falls.jpg",
+    imageAlt: "Página inicial do site Diários de Mystic Falls",
+    description:
+      "Site multipágina sobre The Vampire Diaries, Projeto Prático de Interfaces Web do IFSP, feito em dupla e consumindo a tvd-api. Busca todas as páginas da API, mostra as relações em nomes num modal e guarda as respostas no localStorage, então depois da primeira visita abre sem nenhuma requisição. Tem busca por nome sem acento, tema claro e escuro e 100 em Acessibilidade no Lighthouse.",
+    techs: ["HTML", "CSS", "JavaScript", "Bootstrap", "Vercel"],
+    links: [
+      {
+        label: "Ver Código",
+        icon: "fab fa-github",
+        href: "https://github.com/lilianeperim-ifsp/Projeto_Final_CIWB",
+      },
+      {
+        label: "Ver Site",
+        icon: "fas fa-arrow-up-right-from-square",
+        href: "https://projetofinalciwb.vercel.app",
+        outline: true,
+      },
+    ],
+  },
 ];
