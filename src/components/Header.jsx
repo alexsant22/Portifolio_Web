@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navLinks } from "../data/site.js";
 import { scrollToSection } from "../utils/scroll.js";
 import { useTheme } from "../hooks/useTheme.js";
@@ -6,8 +6,22 @@ import { useTheme } from "../hooks/useTheme.js";
 export default function Header() {
   // Menu mobile: o botão abre e fecha a lista de links
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+  const menuBtnRef = useRef(null);
   const { theme, toggleTheme } = useTheme();
   const themeLabel = theme === "light" ? "Ativar tema escuro" : "Ativar tema claro";
+
+  // Os links vêm antes do botão no HTML: sem isto, o Tab pularia o menu aberto
+  useEffect(() => {
+    if (menuOpen) menuRef.current.querySelector("a").focus({ preventScroll: true });
+  }, [menuOpen]);
+
+  // Esc fecha o menu e devolve o foco ao botão
+  function handleKeyDown(event) {
+    if (event.key !== "Escape" || !menuOpen) return;
+    setMenuOpen(false);
+    menuBtnRef.current.focus();
+  }
 
   // Rola até a seção e fecha o menu mobile depois do clique
   function handleNavigate(event) {
@@ -18,7 +32,7 @@ export default function Header() {
   return (
     <header>
       <div className="container">
-        <nav>
+        <nav onKeyDown={handleKeyDown}>
           <div className="logo">
             <a href="#home" onClick={handleNavigate}>
               {/* Monograma <AS/>: desenho do artefato "Ícone do AlexDev", quadrado mais claro que o header */}
@@ -45,7 +59,11 @@ export default function Header() {
               Alex<span>Dev</span>
             </a>
           </div>
-          <ul className={menuOpen ? "nav-links active" : "nav-links"}>
+          <ul
+            id="menu-principal"
+            ref={menuRef}
+            className={menuOpen ? "nav-links active" : "nav-links"}
+          >
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a href={link.href} onClick={handleNavigate}>
@@ -63,11 +81,19 @@ export default function Header() {
               aria-label={themeLabel}
               title={themeLabel}
             >
-              <i className={theme === "light" ? "fas fa-moon" : "fas fa-sun"}></i>
+              <i className={theme === "light" ? "fas fa-moon" : "fas fa-sun"} aria-hidden="true"></i>
             </button>
-            <div className="menu-btn" onClick={() => setMenuOpen((open) => !open)}>
-              <i className="fas fa-bars"></i>
-            </div>
+            <button
+              type="button"
+              ref={menuBtnRef}
+              className="menu-btn"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-label="Menu"
+              aria-expanded={menuOpen}
+              aria-controls="menu-principal"
+            >
+              <i className="fas fa-bars" aria-hidden="true"></i>
+            </button>
           </div>
         </nav>
       </div>
